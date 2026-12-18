@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ارتباط با ما | قهوه لمیز</title>
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#000000" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/output.css" />
+</head>
+<body data-root="../" data-page="contact" class="bg-page pb-20 font-sans text-mute xl:pb-0">
+  <div id="chrome-header"></div>
+  <main>
+    <header class="page-hero">
+      <p class="text-xs tracking-[0.35em] text-[#bdbdbd]">CONTACT</p>
+      <h1 class="mt-2 text-2xl font-black sm:text-3xl text-lamiz">ارتباط با ما</h1>
+    </header>
+    <section class="mx-auto grid max-w-[1140px] gap-6 px-4 py-10 lg:grid-cols-[1fr_1.1fr]">
+      <div class="space-y-4 bg-white p-6 leading-8 text-ink">
+        <h2 class="text-xl font-black">دفتر مرکزی</h2>
+        <p>شهرک صنعتی نظرآباد، بلوار دکتر حسابی، خیابان افرا، گروه صنعتی زال ایرانیان، پلاک ۴۱G</p>
+        <p>تلفن: <a class="text-lamiz" href="tel:02154429000">۰۲۱۵۴۴۲۹۰۰۰</a></p>
+        <p>ایمیل: <a class="text-lamiz" href="mailto:info@lamizcoffee.com">info@lamizcoffee.com</a></p>
+        <p>ساعت کاری دفتر: شنبه تا چهارشنبه، ۸:۰۰ تا ۱۷:۲۰</p>
+        <p class="text-sm text-mute">قهوه لمیز نمایندگی اعطا نمی‌کند. شعبه‌ها از دفتر مرکزی مدیریت می‌شوند.</p>
+      </div>
+      <form id="contact-form" class="space-y-3 bg-white p-6">
+        <h2 class="text-xl font-black text-ink">پیام بگذارید</h2>
+        <input class="field" name="name" required placeholder="نام" />
+        <input class="field" name="phone" required placeholder="شماره تماس" inputmode="tel" />
+        <input class="field" name="email" type="email" placeholder="ایمیل" />
+        <textarea class="field min-h-32" name="message" required placeholder="پیام شما"></textarea>
+        <button class="btn-lamiz" type="submit">ارسال پیام</button>
+        <p id="contact-ok" class="hidden text-sm text-ink">پیام ثبت شد. در ساعت کاری دفتر با شما تماس می‌گیریم.</p>
+      </form>
+    </section>
+  </main>
+  <div id="chrome-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>
+    document.getElementById("contact-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      event.currentTarget.reset();
+      document.getElementById("contact-ok").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

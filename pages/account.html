@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حساب کاربری | قهوه لمیز</title>
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#000000" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/output.css" />
+</head>
+<body data-root="../" data-page="account" class="bg-page pb-20 font-sans text-mute xl:pb-0">
+  <div id="chrome-header"></div>
+  <main class="mx-auto max-w-xl px-4 py-12">
+    <h1 class="text-2xl font-black sm:text-3xl text-ink">حساب کاربری</h1>
+    <form id="login" class="mt-6 space-y-3 bg-white p-6">
+      <input class="field" name="name" required placeholder="نام" />
+      <input class="field" name="phone" required placeholder="موبایل" />
+      <button class="btn-lamiz" type="submit">ورود</button>
+    </form>
+    <section id="panel" class="mt-6 hidden bg-white p-6">
+      <p class="text-lg font-black text-ink">سلام <span id="hello"></span></p>
+      <p class="mt-2 text-sm">سفارش‌های این مرورگر:</p>
+      <ul id="orders" class="mt-4 space-y-3"></ul>
+      <button id="logout" class="btn-dark mt-6" type="button">خروج</button>
+    </section>
+  </main>
+  <div id="chrome-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>
+    const login = document.getElementById("login");
+    const panel = document.getElementById("panel");
+    function show() {
+      const user = LamizStore.user();
+      login.classList.toggle("hidden", Boolean(user));
+      panel.classList.toggle("hidden", !user);
+      if (!user) return;
+      document.getElementById("hello").textContent = user.name;
+      const orders = LamizStore.getOrders().filter((order) => order.phone === user.phone);
+      document.getElementById("orders").innerHTML = orders.length
+        ? orders.map((order) => `<li class="border border-black/10 p-3 text-sm"><strong>${order.code}</strong> — ${order.status}</li>`).join("")
+        : `<li>هنوز سفارشی ثبت نشده.</li>`;
+    }
+    login.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const data = new FormData(login);
+      LamizStore.saveUser({ name: data.get("name"), phone: data.get("phone") });
+      show();
+    });
+    document.getElementById("logout").addEventListener("click", () => {
+      localStorage.removeItem("lamiz-user");
+      show();
+    });
+    show();
+  </script>
+</body>
+</html>

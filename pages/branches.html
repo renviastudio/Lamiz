@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شعبه‌های قهوه لمیز</title>
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#000000" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/output.css" />
+</head>
+<body data-root="../" data-page="branches" class="bg-page pb-20 font-sans text-mute xl:pb-0">
+  <div id="chrome-header"></div>
+  <main>
+    <header class="relative">
+      <img src="../assets/images/Argentina-Inside-Branch-There.webp" alt="" class="h-64 w-full object-cover md:h-80" />
+      <div class="absolute inset-0 bg-black/55"></div>
+      <div class="absolute inset-0 grid place-items-center px-4 text-center text-white">
+        <div>
+          <p class="text-xs tracking-[0.35em] text-[#bdbdbd]">BRANCHES</p>
+          <h1 class="mt-2 text-2xl font-black sm:text-3xl text-lamiz">شعبه‌های قهوه لمیز</h1>
+          <p class="mt-3 text-sm">۴۱ شعبه فعال و ۲۸ شعبه اسنپ‌فود</p>
+        </div>
+      </div>
+    </header>
+    <section class="mx-auto max-w-[1140px] px-4 py-8">
+      <div class="flex flex-col gap-3 md:flex-row">
+        <input id="q" class="field" type="search" placeholder="نام شعبه را بنویسید" />
+        <select id="city" class="field md:max-w-xs"></select>
+      </div>
+      <p id="count" class="mt-4 text-sm"></p>
+      <div id="list" class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"></div>
+    </section>
+  </main>
+  <div id="chrome-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>
+    const cities = ["همه شهرها", ...new Set(LAMIZ.branches.map((branch) => branch.city))];
+    const city = document.getElementById("city");
+    city.innerHTML = cities.map((name) => `<option>${name}</option>`).join("");
+    const q = document.getElementById("q");
+    const list = document.getElementById("list");
+    function render() {
+      const query = q.value.trim();
+      const selected = city.value;
+      const items = LAMIZ.branches.filter((branch) => {
+        const okCity = selected === "همه شهرها" || branch.city === selected;
+        const okQ = !query || branch.name.includes(query) || branch.city.includes(query);
+        return okCity && okQ;
+      });
+      document.getElementById("count").textContent = new Intl.NumberFormat("fa-IR").format(items.length) + " شعبه";
+      list.innerHTML = items
+        .map(
+          (branch) => `<article class="flex items-center justify-between bg-white px-4 py-4">
+            <div>
+              <h2 class="font-black text-ink">شعبه ${branch.name}</h2>
+              <p class="mt-1 text-sm">${branch.city}</p>
+            </div>
+            <span class="text-xs text-lamiz">همه روزه</span>
+          </article>`
+        )
+        .join("");
+    }
+    q.addEventListener("input", render);
+    city.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

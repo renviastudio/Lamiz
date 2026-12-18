@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>انتقادات و پیشنهادات | قهوه لمیز</title>
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#000000" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/output.css" />
+</head>
+<body data-root="../" data-page="feedback" class="bg-page pb-20 font-sans text-mute xl:pb-0">
+  <div id="chrome-header"></div>
+  <main class="mx-auto max-w-xl px-4 py-12">
+    <h1 class="text-2xl font-black sm:text-3xl text-ink">انتقادات و پیشنهادات</h1>
+    <form id="feedback" class="mt-6 space-y-3 bg-white p-6">
+      <input class="field" name="name" required placeholder="نام" />
+      <input class="field" name="phone" required placeholder="موبایل" />
+      <select class="field" name="branch" id="branch" required></select>
+      <select class="field" name="kind">
+        <option>انتقاد</option>
+        <option>پیشنهاد</option>
+        <option>تشکر</option>
+      </select>
+      <textarea class="field min-h-32" name="text" required placeholder="متن پیام"></textarea>
+      <button class="btn-lamiz" type="submit">ثبت</button>
+      <p id="ok" class="hidden text-sm text-ink">پیام شما ثبت شد. ممنون که به بهتر شدن لمیز کمک می‌کنید.</p>
+    </form>
+  </main>
+  <div id="chrome-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>
+    document.getElementById("branch").innerHTML =
+      `<option value="">شعبه</option>` + LAMIZ.branches.map((branch) => `<option>شعبه ${branch.name}</option>`).join("");
+    document.getElementById("feedback").addEventListener("submit", (event) => {
+      event.preventDefault();
+      event.currentTarget.reset();
+      document.getElementById("ok").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

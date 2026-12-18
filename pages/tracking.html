@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیگیری سفارش | قهوه لمیز</title>
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#000000" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/output.css" />
+</head>
+<body data-root="../" data-page="tracking" class="bg-page pb-20 font-sans text-mute xl:pb-0">
+  <div id="chrome-header"></div>
+  <main class="mx-auto max-w-xl px-4 py-12">
+    <h1 class="text-2xl font-black sm:text-3xl text-ink">پیگیری سفارش</h1>
+    <form id="track" class="mt-6 flex flex-col gap-2 sm:flex-row">
+      <input class="field" name="code" required placeholder="کد پیگیری، مثل LM123456" />
+      <button class="btn-lamiz sm:shrink-0" type="submit">بررسی</button>
+    </form>
+    <div id="result" class="mt-6"></div>
+  </main>
+  <div id="chrome-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>
+    document.getElementById("track").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const code = new FormData(event.currentTarget).get("code").trim().toUpperCase();
+      const order = LamizStore.getOrders().find((item) => item.code.toUpperCase() === code);
+      const box = document.getElementById("result");
+      if (!order) {
+        box.innerHTML = `<p class="bg-white p-5">سفارشی با این کد پیدا نشد.</p>`;
+        return;
+      }
+      box.innerHTML = `<article class="bg-white p-5 leading-8 text-ink">
+        <p>کد: <strong>${order.code}</strong></p>
+        <p>وضعیت: <strong class="text-lamiz">${order.status}</strong></p>
+        <p>گیرنده: ${order.name}</p>
+        <p>آدرس: ${order.address}</p>
+        <ul class="mt-3 list-disc pe-5 text-sm">
+          ${order.items.map((item) => `<li>${item.name} × ${item.qty} (${item.grind})</li>`).join("")}
+        </ul>
+      </article>`;
+    });
+  </script>
+</body>
+</html>

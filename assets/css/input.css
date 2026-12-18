@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --color-lamiz: #ff6e1f;
+  --color-ink: #333333;
+  --color-mute: #777777;
+  --color-page: #f0f0f0;
+  --color-cream: #e2e2b6;
+  --color-band: #333333;
+  --color-band-soft: #3f3f3f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid #ff6e1f;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply inline-flex items-center gap-1 whitespace-nowrap py-7 text-[13px] text-white transition hover:text-lamiz xl:text-sm;
+  }
+
+  .dropdown-panel {
+    @apply invisible absolute top-full z-50 min-w-56 bg-white py-2 text-ink opacity-0 shadow-xl transition duration-150 group-hover:visible group-hover:opacity-100;
+  }
+
+  .dropdown-link {
+    @apply block px-4 py-2.5 text-sm text-ink transition hover:bg-lamiz hover:text-white;
+  }
+
+  .band-media {
+    @apply relative h-56 bg-cover bg-center sm:h-72 lg:h-full lg:min-h-[380px];
+  }
+
+  .band-kicker {
+    @apply text-xl font-black tracking-wide text-[#bdbdbd] sm:text-2xl lg:text-[25px];
+  }
+
+  .band-heading {
+    @apply mt-3 text-xl font-black leading-snug text-lamiz sm:text-2xl lg:text-[25px];
+  }
+
+  .band-copy {
+    @apply text-justify text-[13px] leading-7 text-white sm:text-sm sm:leading-8;
+  }
+
+  .ghost-btn {
+    @apply inline-block max-w-[calc(100%-2rem)] bg-black/60 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-lamiz sm:px-5 sm:text-sm;
+  }
+
+  .page-hero {
+    @apply bg-black px-4 py-10 text-center text-white sm:py-14;
+  }
+
+  .field {
+    @apply w-full border border-black/10 bg-white px-4 py-3 text-base text-ink outline-none transition focus:border-lamiz sm:text-sm;
+  }
+
+  .btn-lamiz {
+    @apply inline-flex items-center justify-center bg-lamiz px-5 py-3 text-sm font-bold text-white transition hover:bg-[#e45e14] sm:px-6;
+  }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-black sm:px-6;
+  }
+
+  .chip {
+    @apply border border-black/10 bg-white px-3 py-2 text-xs text-ink transition hover:border-lamiz hover:text-lamiz sm:px-4 sm:text-sm;
+  }
+
+  .chip-active {
+    @apply border-lamiz bg-lamiz text-white hover:text-white;
+  }
+}

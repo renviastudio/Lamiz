@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سوالات متداول | قهوه لمیز</title>
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#000000" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/output.css" />
+</head>
+<body data-root="../" data-page="faq" class="bg-page pb-20 font-sans text-mute xl:pb-0">
+  <div id="chrome-header"></div>
+  <main>
+    <header class="page-hero">
+      <p class="text-xs tracking-[0.35em] text-[#bdbdbd]">FAQ</p>
+      <h1 class="mt-2 text-2xl font-black sm:text-3xl text-lamiz">سوالات متداول</h1>
+    </header>
+    <section class="mx-auto max-w-3xl space-y-3 px-4 py-10" id="faq"></section>
+  </main>
+  <div id="chrome-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>
+    const items = [
+      ["آیا قهوه لمیز نمایندگی اعطا می‌کند؟", "خیر. اعطای نمایندگی، تابلو و حق امتیاز انجام نمی‌شود. همه شعبه‌ها متعلق به موسس و مدیرعامل است و از دفتر مرکزی مدیریت می‌شود."],
+      ["چطور سفارش را ثبت کنم؟", "از فروشگاه محصول را به سبد اضافه کنید و در صفحه سبد، مشخصات ارسال را بنویسید. این نسخه نمایشی پرداخت واقعی ندارد."],
+      ["هزینه ارسال چطور حساب می‌شود؟", "ارسال با تیپاکس و به‌صورت پس‌کرایه است."],
+      ["سفارش چند روزه می‌رسد؟", "حدود ۲ تا ۵ روز کاری، غیر از روزهای تعطیل."],
+      ["به شهرستان هم ارسال دارید؟", "بله. بازه تحویل همان ۲ تا ۵ روز کاری است."],
+      ["ماندگاری قهوه بعد از باز شدن درب چقدر است؟", "اگر خشک بماند فاسد نمی‌شود، اما عطرش کم می‌شود. دور از هوا، گرما و نور مستقیم نگه دارید. کافئین با گذشت زمان تغییر نمی‌کند."],
+      ["رست قهوه‌ها تازه است؟", "بله. رست همه قهوه‌ها تازه است."],
+      ["برای فرنچ‌پرس و V60 کدام قهوه بهتر است؟", "تک‌خاستگاه کنیا و اتیوپی. از ترکیب‌های لمیز، شماره ۲۳ و باریستا هم انتخاب‌های دم‌آوری هستند."],
+      ["تفاوت اختصاصی لمیز و شماره ۲۳ چیست؟", "شماره ۲۳ شیرین‌تر و کم‌اسیدتر است. اختصاصی لمیز وضوح و شفافیت طعمی بیشتری دارد."],
+      ["پی‌بی و نیرا چه فرقی دارند؟", "هر دو از روبوستای طبیعی هند هستند. در پی‌بی به‌جای دو هسته فقط یک هسته رشد می‌کند و از نیرا تلخ‌تر است."],
+      ["سیروپ مونین در چه حجمی است؟", "۷۰۰ سی‌سی و ۱ لیتری. نارگیل و کرم‌بروله با شیر جورند و پشن‌فروت بدون شیر."],
+      ["ماچا ایمپریال و سوپر ماچا؟", "ایمپریال بالاترین درجه، سبز زمردی و لطیف است و معمولاً تنها نوشیده می‌شود. سوپر ماچا برای مصرف روزانه و ترکیب با شیر است."],
+    ];
+    document.getElementById("faq").innerHTML = items
+      .map(
+        ([q, a], index) => `<details class="bg-white px-5 py-4" ${index === 0 ? "open" : ""}>
+          <summary class="cursor-pointer font-bold text-ink">${q}</summary>
+          <p class="mt-3 leading-8">${a}</p>
+        </details>`
+      )
+      .join("");
+  </script>
+</body>
+</html>

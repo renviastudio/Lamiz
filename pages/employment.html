@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>درخواست همکاری | قهوه لمیز</title>
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#000000" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/output.css" />
+</head>
+<body data-root="../" data-page="employment" class="bg-page pb-20 font-sans text-mute xl:pb-0">
+  <div id="chrome-header"></div>
+  <main>
+    <header class="page-hero">
+      <p class="text-xs tracking-[0.35em] text-[#bdbdbd]">CAREERS</p>
+      <h1 class="mt-2 text-2xl font-black sm:text-3xl text-lamiz">درخواست همکاری</h1>
+    </header>
+    <section class="mx-auto grid max-w-[1140px] gap-6 px-4 py-10 lg:grid-cols-2">
+      <div class="space-y-4 leading-8 text-ink">
+        <h2 class="text-2xl font-black">به خانواده لمیز بپیوندید</h2>
+        <p>بیش از ۶۰۰ باریستا در شعبه‌های لمیز کار می‌کنند. اگر پرانگیزه، دقیق و مسئولیت‌پذیر هستید، فرم را پر کنید.</p>
+        <h3 class="font-black">مدارک همراه درخواست</h3>
+        <ul class="list-disc space-y-1 pe-5 text-sm">
+          <li>نام، شماره تماس و شهر محل سکونت</li>
+          <li>سمت مورد نظر: باریستا، صندوقدار یا سرشیفت</li>
+          <li>سابقه کار مرتبط، اگر دارید</li>
+        </ul>
+        <img src="../assets/images/Jordan.webp" alt="فضای شعبه" class="h-56 w-full object-cover" />
+      </div>
+      <form id="job" class="space-y-3 bg-white p-6">
+        <input class="field" name="name" required placeholder="نام و نام خانوادگی" />
+        <input class="field" name="phone" required placeholder="موبایل" />
+        <input class="field" name="city" required placeholder="شهر" />
+        <select class="field" name="role" required>
+          <option value="">سمت</option>
+          <option>باریستا</option>
+          <option>صندوقدار</option>
+          <option>سرشیفت</option>
+          <option>آشپز شیرینی</option>
+        </select>
+        <textarea class="field min-h-28" name="about" placeholder="کمی از خودتان بگویید"></textarea>
+        <button class="btn-lamiz" type="submit">ثبت درخواست</button>
+        <p id="job-ok" class="hidden text-sm text-ink">درخواست ثبت شد. اگر رزومه‌تان با یک شعبه جور باشد، تماس گرفته می‌شود.</p>
+      </form>
+    </section>
+  </main>
+  <div id="chrome-footer"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>
+    document.getElementById("job").addEventListener("submit", (event) => {
+      event.preventDefault();
+      event.currentTarget.reset();
+      document.getElementById("job-ok").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
